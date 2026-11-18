@@ -10,7 +10,7 @@ extends CharacterBody2D
 @export var MAX_FALL_SPEED = -400
 @export var FALL_MULTIPLIER = 1.5
 
-@export var SHIFT_BOOST = 1.6
+@export var SHIFT_BOOST = 1.8
 
 @export var treshold = 0.5
 
@@ -82,7 +82,7 @@ func _handle_horizontal(delta):
 
 	if direction:
 		if Input.is_action_pressed("boost"):
-			velocity = velocity.move_toward( Vector2(direction * SPEED * SHIFT_BOOST, velocity.y), ACCELERATION * delta )
+			velocity = velocity.move_toward( Vector2(direction * SPEED * SHIFT_BOOST, velocity.y), ACCELERATION * delta * SHIFT_BOOST )
 		else:
 			velocity = velocity.move_toward( Vector2(direction * SPEED, velocity.y), ACCELERATION * delta )
 
@@ -97,6 +97,7 @@ func update_state():
 		else:
 			current_state = State.FALL
 	else:
+		jump_cut_done = false
 		if Input.get_axis("left", "right"):
 			if Input.is_action_pressed("boost"):
 				current_state = State.RUN
