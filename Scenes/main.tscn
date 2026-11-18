@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c1wxc3e1ssp1x"]
+
+[ext_resource type="PackedScene" uid="uid://bfm8f2g8jcfmc" path="res://Scenes/level_1.tscn" id="1_8gbba"]
+[ext_resource type="Script" uid="uid://beh5wpb1boytq" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dtuft1rpfpa44" path="res://Scenes/character.tscn" id="2_jjvhh"]
+
+[node name="Main" type="Node2D" unique_id=1221701494]
+script = ExtResource("1_jjvhh")
+metadata/_edit_horizontal_guides_ = [368.0]
+metadata/_edit_vertical_guides_ = [530.0]
+
+[node name="Level1" parent="." unique_id=187194558 instance=ExtResource("1_8gbba")]
+
+[node name="Character" parent="." unique_id=566115799 instance=ExtResource("2_jjvhh")]
+position = Vector2(141, 266)
