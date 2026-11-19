@@ -1,0 +1,43 @@
+[gd_resource type="Theme" format=3 uid="uid://ciy8j0f2wd170"]
+
+[ext_resource type="FontFile" uid="uid://f4u6nrwj6toa" path="res://Assets/Fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="1_fqf8d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xrivr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13qdw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b1lj4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_njqwk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wi6ju"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7f2x3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_25bs2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqf8d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3662s"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7ae3m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7mpdc"]
+
+[resource]
+default_font = ExtResource("1_fqf8d")
+default_font_size = 16
+Button/colors/font_focus_color = Color(0.7176471, 0.65882355, 0.8862745, 1)
+Button/colors/font_hover_color = Color(0.7164203, 0.659841, 0.88664573, 1)
+Button/colors/font_pressed_color = Color(0.5489626, 0.5489626, 0.54896253, 1)
+Button/styles/disabled = SubResource("StyleBoxEmpty_xrivr")
+Button/styles/disabled_mirrored = SubResource("StyleBoxEmpty_13qdw")
+Button/styles/focus = SubResource("StyleBoxEmpty_b1lj4")
+Button/styles/hover = SubResource("StyleBoxEmpty_njqwk")
+Button/styles/hover_mirrored = SubResource("StyleBoxEmpty_wi6ju")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_7f2x3")
+Button/styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_25bs2")
+Button/styles/normal = SubResource("StyleBoxEmpty_fqf8d")
+Button/styles/normal_mirrored = SubResource("StyleBoxEmpty_3662s")
+Button/styles/pressed = SubResource("StyleBoxEmpty_7ae3m")
+Button/styles/pressed_mirrored = SubResource("StyleBoxEmpty_7mpdc")
