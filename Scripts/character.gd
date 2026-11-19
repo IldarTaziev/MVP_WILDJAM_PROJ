@@ -26,6 +26,7 @@ enum State {IDLE, WALK, RUN, JUMP, FALL}
 var current_state :State 
 
 @onready var sprite = $AnimatedSprite2D
+@onready var camera = $Camera2D
  
 
 func _physics_process(delta: float) -> void:
@@ -123,3 +124,12 @@ func _update_animation():
 		State.FALL:
 			if sprite.animation != "fall":
 				sprite.play("fall")
+
+
+func set_camera_bounds(rect:Rect2i):
+	camera.set_limit(SIDE_TOP,rect.position.y)
+	camera.set_limit(SIDE_RIGHT,rect.end.x)
+	camera.set_limit(SIDE_BOTTOM,rect.end.y)
+	camera.set_limit(SIDE_LEFT,rect.position.x)
+	
+	

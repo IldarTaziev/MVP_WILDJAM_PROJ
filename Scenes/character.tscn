@@ -343,15 +343,13 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mogsv"]
-radius = 8.0
+radius = 6.0
 
-[node name="Character" type="CharacterBody2D" unique_id=804849243]
+[node name="Character" type="CharacterBody2D" unique_id=804849243 groups=["Character"]]
 script = ExtResource("1_reotu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1638225055]
 sprite_frames = SubResource("SpriteFrames_d4ibn")
-animation = &"run"
-frame_progress = 0.110091925
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=579730362]
 position = Vector2(0, 1)

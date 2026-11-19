@@ -1,23 +1,35 @@
 extends Node2D
 
-var top_limit = 0
-var bottom_limit = 368
-var left_limit = 0
-var right_limit = 530 
+@export var start_level : PackedScene
+var current_level : Node2D 
 
-# Called when the node enters the scene tree for the first time.
+@onready var character = $Character
+
+
 func _ready() -> void:
-	$Character/Camera2D.limit_left = left_limit
-	$Character/Camera2D.limit_top = top_limit
-	$Character/Camera2D.limit_bottom = bottom_limit
-	$Character/Camera2D.limit_right = right_limit
+	load_level(start_level)
 
-
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("MouseButtonLeftAction"):
+		_change_layers()
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("MouseButtonLeftAction"):
-		_change_layers()
+	pass
 	
 
 func _change_layers():
-	$Level1.change_layer()
+	current_level.change_layer()
+
+
+func _on_room_changed(bounds: Rect2i):
+	$Character.set_camera_bounds(bounds)
+
+
+func load_level(scene:PackedScene):
+	if current_level :
+		current_level.queue_free()
+	current_level = scene.instantiate()
+	$LevelHolder.add_child(current_level)
+	current_level.room_changed.connect(_on_room_changed)
+	character.position = current_level.player_start_position
+	

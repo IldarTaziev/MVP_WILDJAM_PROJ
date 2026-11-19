@@ -19,6 +19,10 @@ run/main_scene="uid://c1wxc3e1ssp1x"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[global_group]
+
+Character="character of the game"
+
 [input]
 
 up={

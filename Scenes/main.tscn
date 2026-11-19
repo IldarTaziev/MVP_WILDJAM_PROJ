@@ -6,10 +6,8 @@
 
 [node name="Main" type="Node2D" unique_id=1221701494]
 script = ExtResource("1_jjvhh")
-metadata/_edit_horizontal_guides_ = [368.0]
-metadata/_edit_vertical_guides_ = [530.0]
-
-[node name="Level1" parent="." unique_id=187194558 instance=ExtResource("1_8gbba")]
+start_level = ExtResource("1_8gbba")
 
 [node name="Character" parent="." unique_id=566115799 instance=ExtResource("2_jjvhh")]
-position = Vector2(141, 266)
+
+[node name="LevelHolder" type="Node2D" parent="." unique_id=1997031383]
