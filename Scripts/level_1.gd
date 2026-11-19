@@ -2,6 +2,7 @@ extends Node2D
 
 var is_layer1_active = true
 @export var player_start_position : Vector2
+@export var start_camera_bounds: Rect2i 
 
 @onready var layer1 = $MapLayer
 @onready var layer2 = $MapLayer2

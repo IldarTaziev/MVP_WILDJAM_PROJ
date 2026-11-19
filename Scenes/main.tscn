@@ -3,11 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://bfm8f2g8jcfmc" path="res://Scenes/level_1.tscn" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://beh5wpb1boytq" path="res://Scripts/main.gd" id="1_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://dtuft1rpfpa44" path="res://Scenes/character.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://cokdqp42w8olu" path="res://Scenes/UI/ui.tscn" id="4_jjvhh"]
 
-[node name="Main" type="Node2D" unique_id=1221701494]
+[node name="Main" type="Node2D" unique_id=1221701494 node_paths=PackedStringArray("ui")]
 script = ExtResource("1_jjvhh")
 start_level = ExtResource("1_8gbba")
+ui = NodePath("UI")
 
 [node name="Character" parent="." unique_id=566115799 instance=ExtResource("2_jjvhh")]
 
 [node name="LevelHolder" type="Node2D" parent="." unique_id=1997031383]
+
+[node name="UI" parent="." unique_id=1456834117 instance=ExtResource("4_jjvhh")]

@@ -1,6 +1,7 @@
 extends CharacterBody2D
+class_name Character
 
-
+@export var HP = 100
 @export var SPEED = 70.0
 @export var ACCELERATION = 1300
 @export var FRICTION = 1100
@@ -27,7 +28,11 @@ var current_state :State
 
 @onready var sprite = $AnimatedSprite2D
 @onready var camera = $Camera2D
+
+signal hp_changed(value)
  
+func _ready() -> void:
+	hp_changed.emit(HP)
 
 func _physics_process(delta: float) -> void:
 	_update_timers(delta)
@@ -131,5 +136,14 @@ func set_camera_bounds(rect:Rect2i):
 	camera.set_limit(SIDE_RIGHT,rect.end.x)
 	camera.set_limit(SIDE_BOTTOM,rect.end.y)
 	camera.set_limit(SIDE_LEFT,rect.position.x)
-	
-	
+
+
+func damage(damage_value):
+	HP -= damage_value
+	hp_changed.emit(HP)
+	if HP<=0:
+		death()
+
+
+func death():
+	get_tree().quit()

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cqu5p8nenx4vm" path="res://Scripts/level_1.gd" id="1_8ffim"]
 [ext_resource type="Texture2D" uid="uid://b1l2hucieuk22" path="res://Assets/Free/Terrain/Terrain (16x16).png" id="1_vk57k"]
 [ext_resource type="PackedScene" uid="uid://dyr3qfiuvrawl" path="res://Scenes/room.tscn" id="3_xfk5q"]
+[ext_resource type="PackedScene" uid="uid://d1s5q2lfsdf35" path="res://Scenes/spikes.tscn" id="4_7p6j4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ffim"]
 texture = ExtResource("1_vk57k")
@@ -731,6 +732,7 @@ sources/0 = SubResource("TileSetAtlasSource_8ffim")
 [node name="Level1" type="Node2D" unique_id=1613901476]
 script = ExtResource("1_8ffim")
 player_start_position = Vector2(135, 110)
+start_camera_bounds = Rect2i(0, 0, 530, 368)
 
 [node name="MapLayer2" type="TileMapLayer" parent="." unique_id=1469982040]
 tile_map_data = PackedByteArray("AAASAA0AAAAMAAAAAAATAA0AAAANAAAAAAAUAA0AAAANAAAAAAAVAA0AAAANAAAAAAAWAA0AAAANAAAAAAAXAA0AAAAOAAAAAAANABIAAAAMAAAAAAAOABIAAAANAAAAAAAPABIAAAANAAAAAAAQABIAAAAOAAAAAAALAAoAAAAOAAAAAAAKAAoAAAANAAAAAAAJAAoAAAANAAAAAAAIAAoAAAANAAAAAAAHAAoAAAANAAAAAAAGAAoAAAAMAAAAAAAmABUAAAANAAAAAAAnABUAAAANAAAAAAAoABUAAAANAAAAAAApABUAAAANAAAAAAAqABUAAAAOAAAAAAAtABkAAAAMAAAAAAAuABkAAAANAAAAAAAvABkAAAANAAAAAAAwABkAAAANAAAAAAAxABkAAAANAAAAAAAyABkAAAAOAAAAAAAlABUAAAANAAAAAAAkABUAAAAMAAAAAAA=")
@@ -759,3 +761,6 @@ bounds = Rect2i(465, 195, 445, 315)
 [node name="Room3" parent="." unique_id=701031952 groups=["rooms"] instance=ExtResource("3_xfk5q")]
 position = Vector2(2, 137)
 bounds = Rect2i(-368, 65, 418, 140)
+
+[node name="Spikes" parent="." unique_id=1888922186 instance=ExtResource("4_7p6j4")]
+position = Vector2(149, 152)
