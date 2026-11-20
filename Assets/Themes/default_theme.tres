@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://ciy8j0f2wd170"]
 
 [ext_resource type="FontFile" uid="uid://f4u6nrwj6toa" path="res://Assets/Fonts/GeistPixel-Regular-VariableFont_ELSH.ttf" id="1_fqf8d"]
+[ext_resource type="Texture2D" uid="uid://cdrn0wo21w2a0" path="res://Assets/Pixel UI pack 3/All.png" id="1_qqci1"]
+[ext_resource type="Texture2D" uid="uid://vsh3hpsgm74v" path="res://Assets/Pixel UI pack 3/07.png" id="2_rmgk1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xrivr"]
 
@@ -24,6 +26,24 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7mpdc"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_7snvq"]
+atlas = ExtResource("1_qqci1")
+region = Rect2(209, 102, 14, 20)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p6xy2"]
+load_path = "res://.godot/imported/All.png-9066ae6e1f60a8a7c0067528c832da94.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g80sq"]
+atlas = SubResource("CompressedTexture2D_p6xy2")
+region = Rect2(209, 102, 14, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alcrr"]
+atlas = ExtResource("2_rmgk1")
+region = Rect2(114, 152, 12, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fo61o"]
+texture = SubResource("AtlasTexture_alcrr")
+
 [resource]
 default_font = ExtResource("1_fqf8d")
 default_font_size = 16
@@ -41,3 +61,7 @@ Button/styles/normal = SubResource("StyleBoxEmpty_fqf8d")
 Button/styles/normal_mirrored = SubResource("StyleBoxEmpty_3662s")
 Button/styles/pressed = SubResource("StyleBoxEmpty_7ae3m")
 Button/styles/pressed_mirrored = SubResource("StyleBoxEmpty_7mpdc")
+HSlider/icons/grabber = SubResource("AtlasTexture_7snvq")
+HSlider/icons/grabber_highlight = SubResource("AtlasTexture_g80sq")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_fo61o")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_fo61o")

@@ -28,6 +28,7 @@ var current_state :State
 
 @onready var sprite = $AnimatedSprite2D
 @onready var camera = $Camera2D
+@onready var jump_sound_effect = $JumpSoundEffect
 
 signal hp_changed(value)
  
@@ -75,6 +76,7 @@ func _handle_jump_input():
 	if Input.is_action_just_pressed("up"):
 		JUMP_BUFFER_TIMER = JUMP_BUFFER_TIME
 		if COYOTE_TIMER > 0.0 and JUMP_BUFFER_TIMER > 0.0:
+			jump_sound_effect.play()
 			velocity.y = JUMP_VELOCITY
 			COYOTE_TIMER = 0
 			JUMP_BUFFER_TIMER = 0

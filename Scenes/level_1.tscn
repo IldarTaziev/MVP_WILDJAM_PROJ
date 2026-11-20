@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b1l2hucieuk22" path="res://Assets/Free/Terrain/Terrain (16x16).png" id="1_vk57k"]
 [ext_resource type="PackedScene" uid="uid://dyr3qfiuvrawl" path="res://Scenes/room.tscn" id="3_xfk5q"]
 [ext_resource type="PackedScene" uid="uid://d1s5q2lfsdf35" path="res://Scenes/spikes.tscn" id="4_7p6j4"]
+[ext_resource type="AudioStream" uid="uid://c7snrq718vaph" path="res://Assets/Audio/SFX/back_002.ogg" id="5_6444e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ffim"]
 texture = ExtResource("1_vk57k")
@@ -764,3 +765,7 @@ bounds = Rect2i(-368, 65, 418, 140)
 
 [node name="Spikes" parent="." unique_id=1888922186 instance=ExtResource("4_7p6j4")]
 position = Vector2(149, 152)
+
+[node name="ChengeEffect" type="AudioStreamPlayer" parent="." unique_id=957138209]
+stream = ExtResource("5_6444e")
+bus = &"SFX"

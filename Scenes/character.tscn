@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bupy2f1xoarhc" path="res://Assets/individual_sheets/male_hero_template-jump.png" id="3_reotu"]
 [ext_resource type="Texture2D" uid="uid://crttchwgp4dry" path="res://Assets/individual_sheets/male_hero_template-run.png" id="4_a5ess"]
 [ext_resource type="Texture2D" uid="uid://dllr0ps4bbxcc" path="res://Assets/individual_sheets/male_hero_template-walk.png" id="5_wbia7"]
+[ext_resource type="AudioStream" uid="uid://c0o6owv6m32p3" path="res://Assets/Audio/SFX/jump.wav" id="8_a5ess"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kq7hj"]
 atlas = ExtResource("1_ejsiy")
@@ -372,3 +373,7 @@ drag_vertical_enabled = true
 position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_xrivr")
 debug_color = Color(0.92976993, 2.9744804e-05, 0.66141784, 0.41960785)
+
+[node name="JumpSoundEffect" type="AudioStreamPlayer2D" parent="." unique_id=1534752979]
+stream = ExtResource("8_a5ess")
+bus = &"SFX"

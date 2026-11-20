@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b7q2cna13w8ex" path="res://Assets/Pixel UI pack 3/04.png" id="1_ahcct"]
 [ext_resource type="Script" uid="uid://b7wyevb1ctxu6" path="res://Scripts/ui.gd" id="1_de23q"]
+[ext_resource type="Theme" uid="uid://ciy8j0f2wd170" path="res://Assets/Themes/default_theme.tres" id="3_c7mb3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_13qdw"]
 atlas = ExtResource("1_ahcct")
@@ -45,3 +46,74 @@ texture_under = SubResource("AtlasTexture_13qdw")
 texture_over = SubResource("AtlasTexture_b1lj4")
 texture_progress = SubResource("AtlasTexture_njqwk")
 tint_progress = Color(0.9999998, 0.7868712, 0.44744527, 1)
+
+[node name="Menu" type="Control" parent="." unique_id=1238895974]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_c7mb3")
+
+[node name="ColorRect" type="ColorRect" parent="Menu" unique_id=172875964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.103743516, 0.10374353, 0.103743516, 0.25490198)
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu" unique_id=816932931]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu/MarginContainer" unique_id=182924561]
+layout_mode = 2
+alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Menu/MarginContainer/VBoxContainer" unique_id=670724302]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 36
+columns = 2
+
+[node name="MusicLabel" type="Label" parent="Menu/MarginContainer/VBoxContainer/GridContainer" unique_id=503533881]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Menu/MarginContainer/VBoxContainer/GridContainer" unique_id=1345425744]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXLabel" type="Label" parent="Menu/MarginContainer/VBoxContainer/GridContainer" unique_id=575919072]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="Menu/MarginContainer/VBoxContainer/GridContainer" unique_id=1443306492]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[connection signal="value_changed" from="Menu/MarginContainer/VBoxContainer/GridContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="Menu/MarginContainer/VBoxContainer/GridContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]

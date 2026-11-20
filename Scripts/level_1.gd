@@ -6,6 +6,7 @@ var is_layer1_active = true
 
 @onready var layer1 = $MapLayer
 @onready var layer2 = $MapLayer2
+@onready var chenge_effect: AudioStreamPlayer = $ChengeEffect
 
 signal room_changed(bounds:Rect2i)
 
@@ -27,6 +28,7 @@ func _process(delta: float) -> void:
 
 
 func change_layer():
+	chenge_effect.play()
 	if is_layer1_active :
 		var tween = create_tween()
 		tween.set_parallel(true)

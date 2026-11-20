@@ -14,7 +14,7 @@ func _ready() -> void:
 		character.hp_changed.connect(ui.hp_event)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("MouseButtonLeftAction"):
+	if event.is_action_pressed("MouseButtonLeftAction") and !ui.menu.visible:
 		_change_layers()
 
 
@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 	
 
 func _change_layers():
+	
 	current_level.change_layer()
 
 

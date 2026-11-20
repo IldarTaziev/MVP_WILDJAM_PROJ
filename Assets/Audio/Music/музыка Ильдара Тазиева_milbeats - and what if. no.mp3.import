@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b57excfk3v6ss"
+path="res://.godot/imported/музыка Ильдара Тазиева_milbeats - and what if. no.mp3-a19f229570feba73a39d134e46d3e7ee.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/музыка Ильдара Тазиева_milbeats - and what if. no.mp3"
+dest_files=["res://.godot/imported/музыка Ильдара Тазиева_milbeats - and what if. no.mp3-a19f229570feba73a39d134e46d3e7ee.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
