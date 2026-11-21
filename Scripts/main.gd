@@ -2,19 +2,20 @@ extends Node2D
 class_name Game
 
 @export var start_level : PackedScene
+@export var CharacterScene : PackedScene
 @export var ui: UI 
-var current_level : Node2D 
+@onready var music: AudioStreamPlayer = $AudioStreamPlayer
 
-@onready var character = $Character
+
+var current_level : Node2D 
+var character : Character
 
 
 func _ready() -> void:
-	load_level(start_level)
-	if !character.hp_changed.is_connected(ui.hp_event):
-		character.hp_changed.connect(ui.hp_event)
+	pass
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("MouseButtonLeftAction") and !ui.menu.visible:
+	if event.is_action_pressed("MouseButtonLeftAction") and !ui.menu.visible and !ui.main_menu.visible:
 		_change_layers()
 
 
@@ -28,19 +29,54 @@ func _change_layers():
 
 
 func _on_room_changed(bounds: Rect2i):
-	$Character.set_camera_bounds(bounds)
+	character.set_camera_bounds(bounds)
 
 
-func load_level(scene:PackedScene):
+func load_level(level:PackedScene):
 	if current_level :
 		current_level.queue_free()
-	current_level = scene.instantiate()
+	current_level = level.instantiate()
 	$LevelHolder.add_child(current_level)
 	current_level.room_changed.connect(_on_room_changed)
 	character.position = current_level.player_start_position
 	_on_room_changed(current_level.start_camera_bounds)
-	
+
+
+func load_game(character_scene : PackedScene, level:PackedScene):
+	if character:
+		character.queue_free()
+	character = character_scene.instantiate()
+	add_child(character)
+	character.death.connect(_on_character_death)
+	load_level(level)
+	music.play()
 
 
 func _on_character_death() -> void:
 	pass # Replace with function body.
+
+
+func _on_ui_start_game() -> void:
+	load_game(CharacterScene, start_level)
+	if !character.hp_changed.is_connected(ui.hp_event):
+		character.hp_changed.connect(ui.hp_event)
+	get_tree().paused = false
+
+
+func _on_ui_quit_to_menu() -> void:
+	if current_level:
+		current_level.queue_free()
+		current_level = null
+	if character:
+		character.queue_free()
+		character = null
+	music.stop()
+	get_tree().paused = false
+
+
+func _on_ui_menu_closed() -> void:
+	get_tree().paused = false
+
+
+func _on_ui_menu_opened() -> void:
+	get_tree().paused = true

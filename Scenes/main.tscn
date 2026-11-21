@@ -9,19 +9,22 @@
 [node name="Main" type="Node2D" unique_id=1221701494 node_paths=PackedStringArray("ui")]
 script = ExtResource("1_jjvhh")
 start_level = ExtResource("1_8gbba")
+CharacterScene = ExtResource("2_jjvhh")
 ui = NodePath("UI")
 
 [node name="UI" parent="." unique_id=1456834117 instance=ExtResource("4_jjvhh")]
 
-[node name="Character" parent="." unique_id=566115799 instance=ExtResource("2_jjvhh")]
-
 [node name="LevelHolder" type="Node2D" parent="." unique_id=1997031383]
+process_mode = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=874079178]
+process_mode = 3
 stream = ExtResource("5_kry3j")
 volume_db = -20.0
-autoplay = true
 bus = &"Music"
 parameters/looping = true
 
-[connection signal="death" from="Character" to="." method="_on_character_death"]
+[connection signal="menu_closed" from="UI" to="." method="_on_ui_menu_closed"]
+[connection signal="menu_opened" from="UI" to="." method="_on_ui_menu_opened"]
+[connection signal="quit_to_menu" from="UI" to="." method="_on_ui_quit_to_menu"]
+[connection signal="start_game" from="UI" to="." method="_on_ui_start_game"]

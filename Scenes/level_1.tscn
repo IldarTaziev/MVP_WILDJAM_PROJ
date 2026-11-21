@@ -772,4 +772,10 @@ stream = ExtResource("5_6444e")
 bus = &"SFX"
 
 [node name="JumpPop" parent="." unique_id=85873600 instance=ExtResource("6_evi0p")]
-position = Vector2(744, 334)
+position = Vector2(669, 424)
+
+[node name="JumpPop3" parent="." unique_id=264256753 instance=ExtResource("6_evi0p")]
+position = Vector2(664, 360)
+
+[node name="JumpPop2" parent="." unique_id=2143851355 instance=ExtResource("6_evi0p")]
+position = Vector2(330, 127)

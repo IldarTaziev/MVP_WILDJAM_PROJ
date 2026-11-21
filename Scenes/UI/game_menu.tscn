@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bpkr0bbtynm8s"]
+
+[ext_resource type="Theme" uid="uid://ciy8j0f2wd170" path="res://Assets/Themes/default_theme.tres" id="1_ei40v"]
+[ext_resource type="Script" uid="uid://s32iqto5tt8n" path="res://Scenes/UI/game_menu.gd" id="2_m6y3d"]
+
+[node name="GameMenu" type="Control" unique_id=1302044734]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ei40v")
+script = ExtResource("2_m6y3d")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1625845188]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.103743516, 0.10374353, 0.103743516, 0.25490198)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=775005714]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=161293751]
+layout_mode = 2
+alignment = 1
+
+[node name="ReturnToGameButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1951260563]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Continue Game"
+alignment = 0
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=1481000157]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/h_separation = 36
+columns = 2
+
+[node name="MusicLabel" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=815920565]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1318939819]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="SFXLabel" type="Label" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=231903656]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="MarginContainer/VBoxContainer/GridContainer" unique_id=1105774629]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="MainMenuButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1368755183]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Main Menu"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=606376360]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Exit
+"
+alignment = 0
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ReturnToGameButton" to="." method="_on_return_to_game_button_pressed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/GridContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/GridContainer/SFXSlider" to="." method="_on_sfx_slider_value_changed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

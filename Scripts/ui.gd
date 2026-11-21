@@ -1,10 +1,16 @@
 extends CanvasLayer
 class_name UI
 
+signal start_game()
+signal menu_opened()
+signal menu_closed()
+signal quit_to_menu()
+
 @onready var hp_bar: TextureProgressBar = %HPBar
-@onready var MUSIC_BUS_ID = AudioServer.get_bus_index("Music")
-@onready var SFX_BUS_ID = AudioServer.get_bus_index("SFX")
 @onready var menu: Control = %Menu
+@onready var main_menu: Control = %"Main Menu"
+@onready var transition: ColorRect = %Transition
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var hp_value = 100:
 	set(new_hp_value):
@@ -13,8 +19,13 @@ var hp_value = 100:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if !main_menu.visible and event.is_action_pressed("ui_cancel"):
 		menu.visible = !menu.visible
+		if menu.visible:
+			menu_opened.emit()
+		else:
+			menu_closed.emit()
+			
 
 
 func _ready() -> void:
@@ -33,11 +44,29 @@ func hp_event(value:int):
 	hp_value = value
 
 
-func _on_music_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(MUSIC_BUS_ID, linear_to_db(value))
-	AudioServer.set_bus_mute(MUSIC_BUS_ID, value < .05)
+func _on_main_menu_start_game():
+	start_game.emit()
+	transition.show()
+	animation_player.play("screen_transition")
+	await animation_player.animation_finished
+	transition.hide()
 
 
-func _on_sfx_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_db(SFX_BUS_ID, linear_to_db(value))
-	AudioServer.set_bus_mute(SFX_BUS_ID, value < .05)
+
+func _on_menu_main_menu() -> void:
+	if animation_player.is_playing():
+		await animation_player.animation_finished
+	menu.hide()
+	transition.show()
+	animation_player.play_backwards("screen_transition")
+	await animation_player.animation_finished
+	transition.hide()
+	menu_closed.emit()
+	quit_to_menu.emit()
+	main_menu.show()
+	
+
+
+func _on_menu_return_to_game() -> void:
+	menu.hide()
+	menu_closed.emit()

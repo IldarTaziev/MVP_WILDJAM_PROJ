@@ -351,6 +351,7 @@ radius = 4.0
 height = 28.0
 
 [node name="Character" type="CharacterBody2D" unique_id=804849243 groups=["Character"]]
+process_mode = 1
 script = ExtResource("1_reotu")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1638225055]
@@ -376,4 +377,5 @@ debug_color = Color(0.92976993, 2.9744804e-05, 0.66141784, 0.41960785)
 
 [node name="JumpSoundEffect" type="AudioStreamPlayer2D" parent="." unique_id=1534752979]
 stream = ExtResource("8_a5ess")
+attenuation = 17.753008
 bus = &"SFX"
