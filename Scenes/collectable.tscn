@@ -1,16 +1,39 @@
 [gd_scene format=3 uid="uid://b7pejd26ec7i1"]
 
 [ext_resource type="Script" uid="uid://c56105hvmltv5" path="res://Scripts/collectable.gd" id="1_3rsma"]
+[ext_resource type="AudioStream" uid="uid://b6cpo2crr7mc4" path="res://Assets/Audio/SFX/glass_006.ogg" id="2_licok"]
+[ext_resource type="Texture2D" uid="uid://c68kh3du8nts6" path="res://Assets/Pixel UI pack 3/00.png" id="2_me652"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_licok"]
+atlas = ExtResource("2_me652")
+region = Rect2(135, 135, 18, 17)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_licok"]
-radius = 11.18034
+radius = 16.03122
+
+[sub_resource type="Gradient" id="Gradient_licok"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_licok"]
+gradient = SubResource("Gradient_licok")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8482906, 0.15170941)
 
 [node name="Collectable" type="Area2D" unique_id=1047497742]
 script = ExtResource("1_3rsma")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=203509639]
+modulate = Color(0.8905557, 0.77838457, 0.9491022, 1)
+texture = SubResource("AtlasTexture_licok")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=427084075]
 shape = SubResource("CircleShape2D_licok")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=423707678]
+stream = ExtResource("2_licok")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1522374227]
+texture = SubResource("GradientTexture2D_licok")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

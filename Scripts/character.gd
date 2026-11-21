@@ -18,6 +18,7 @@ class_name Character
 var last_direction =  0
 var jump_cut_done = false
 var jump_pop_node : Node
+var stars_amount = 0
 
 var COYOTE_TIME = 0.1
 var JUMP_BUFFER_TIME = 0.12
@@ -33,6 +34,7 @@ var current_state :State
 
 signal death
 signal hp_changed(value)
+signal stars_amount_changed(amount)
  
 func _ready() -> void:
 	hp_changed.emit(HP)
@@ -166,3 +168,8 @@ func add_jump_pop(jump_pop : Node):
 
 func remove_jump_pop(jump_pop : Node):
 	jump_pop_node = null
+	
+func collected():
+	stars_amount += 1
+	stars_amount_changed.emit(stars_amount)
+	

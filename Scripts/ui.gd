@@ -11,6 +11,7 @@ signal quit_to_menu()
 @onready var main_menu: Control = %"Main Menu"
 @onready var transition: ColorRect = %Transition
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var stars_label: Label = $Control/StarsLabel
 
 var hp_value = 100:
 	set(new_hp_value):
@@ -70,3 +71,6 @@ func _on_menu_main_menu() -> void:
 func _on_menu_return_to_game() -> void:
 	menu.hide()
 	menu_closed.emit()
+
+func update_stars_label(amount:int):
+	stars_label.text = str(amount)

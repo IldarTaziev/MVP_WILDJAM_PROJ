@@ -48,12 +48,17 @@ func load_game(character_scene : PackedScene, level:PackedScene):
 	character = character_scene.instantiate()
 	add_child(character)
 	character.death.connect(_on_character_death)
+	character.stars_amount_changed.connect(_on_character_stars_amount_changed)
 	load_level(level)
 	music.play()
 
 
 func _on_character_death() -> void:
-	pass # Replace with function body.
+	character.position = current_level.player_start_position
+
+
+func _on_character_stars_amount_changed(amount:int) -> void:
+	ui.update_stars_label(amount)
 
 
 func _on_ui_start_game() -> void:

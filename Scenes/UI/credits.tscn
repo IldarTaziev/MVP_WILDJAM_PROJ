@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://lsdexciy0hel"]
+
+[ext_resource type="Texture2D" uid="uid://bcginhr4wwnrk" path="res://Assets/Photos/20261117_224947.jpg" id="1_h87vg"]
+[ext_resource type="Theme" uid="uid://ciy8j0f2wd170" path="res://Assets/Themes/default_theme.tres" id="1_q4iv0"]
+
+[node name="Credits" type="Control" unique_id=251372947]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_q4iv0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=249228132]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.19270833
+anchor_top = -0.0030864198
+anchor_right = 0.8072917
+anchor_bottom = 0.99691355
+offset_left = 222.0
+offset_top = 3.0
+offset_right = 222.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_h87vg")
+expand_mode = 1
+flip_h = true
+flip_v = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1828391715]
+layout_mode = 0
+offset_left = 442.0
+offset_right = 1160.0
+offset_bottom = 663.0
+color = Color(0.14767182, 0.14767179, 0.14767179, 0.5803922)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1721750121]
+layout_mode = 0
+offset_left = 462.0
+offset_right = 1153.0
+offset_bottom = 646.0
+
+[node name="SectionTitle" type="Label" parent="VBoxContainer" unique_id=1029707052]
+layout_mode = 2
+theme = ExtResource("1_q4iv0")
+theme_override_font_sizes/font_size = 42
+text = "Developers"
+horizontal_alignment = 1
+
+[node name="CreditsEntry" type="Label" parent="VBoxContainer" unique_id=1421478841]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Taziev Ildar 
+Tazieva Kate "
+
+[node name="SectionTitle2" type="Label" parent="VBoxContainer" unique_id=494166056]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
