@@ -40,3 +40,7 @@ func load_level(scene:PackedScene):
 	character.position = current_level.player_start_position
 	_on_room_changed(current_level.start_camera_bounds)
 	
+
+
+func _on_character_death() -> void:
+	pass # Replace with function body.

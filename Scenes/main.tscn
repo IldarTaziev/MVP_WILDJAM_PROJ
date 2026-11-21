@@ -23,3 +23,5 @@ volume_db = -20.0
 autoplay = true
 bus = &"Music"
 parameters/looping = true
+
+[connection signal="death" from="Character" to="." method="_on_character_death"]

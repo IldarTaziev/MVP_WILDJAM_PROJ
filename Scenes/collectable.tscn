@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b7pejd26ec7i1"]
+
+[ext_resource type="Script" uid="uid://c56105hvmltv5" path="res://Scripts/collectable.gd" id="1_3rsma"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_licok"]
+radius = 11.18034
+
+[node name="Collectable" type="Area2D" unique_id=1047497742]
+script = ExtResource("1_3rsma")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=203509639]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=427084075]
+shape = SubResource("CircleShape2D_licok")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=423707678]

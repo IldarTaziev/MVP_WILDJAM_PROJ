@@ -17,6 +17,7 @@ class_name Character
 
 var last_direction =  0
 var jump_cut_done = false
+var jump_pop_node : Node
 
 var COYOTE_TIME = 0.1
 var JUMP_BUFFER_TIME = 0.12
@@ -30,6 +31,7 @@ var current_state :State
 @onready var camera = $Camera2D
 @onready var jump_sound_effect = $JumpSoundEffect
 
+signal death
 signal hp_changed(value)
  
 func _ready() -> void:
@@ -75,12 +77,20 @@ func _apply_gravity(delta):
 func _handle_jump_input():
 	if Input.is_action_just_pressed("up"):
 		JUMP_BUFFER_TIMER = JUMP_BUFFER_TIME
-		if COYOTE_TIMER > 0.0 and JUMP_BUFFER_TIMER > 0.0:
+		if (COYOTE_TIMER > 0.0 and JUMP_BUFFER_TIMER > 0.0):
 			jump_sound_effect.play()
 			velocity.y = JUMP_VELOCITY
 			COYOTE_TIMER = 0
 			JUMP_BUFFER_TIMER = 0
-	if Input.is_action_just_released("up") and velocity.y < 0 and not jump_cut_done:
+		elif jump_pop_node :
+			if jump_pop_node.prepared:
+				jump_sound_effect.play()
+				velocity.y = JUMP_VELOCITY
+				COYOTE_TIMER = 0
+				JUMP_BUFFER_TIMER = 0
+				jump_pop_node.work()
+				print("jump_pop")
+	if Input.is_action_just_released("up") and velocity.y < 0 and not jump_cut_done and not jump_pop_node:
 		velocity.y *= JUMP_CUT_MULTIPLIER
 		jump_cut_done = true
 
@@ -144,8 +154,15 @@ func damage(damage_value):
 	HP -= damage_value
 	hp_changed.emit(HP)
 	if HP<=0:
-		death()
+		dead()
 
 
-func death():
-	get_tree().quit()
+func dead():
+	death.emit()
+
+
+func add_jump_pop(jump_pop : Node):
+	jump_pop_node = jump_pop
+
+func remove_jump_pop(jump_pop : Node):
+	jump_pop_node = null
