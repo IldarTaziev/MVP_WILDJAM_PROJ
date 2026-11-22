@@ -12,6 +12,7 @@ signal quit_to_menu()
 @onready var transition: ColorRect = %Transition
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var stars_label: Label = $Control/StarsLabel
+@onready var coming_soon: Control = $Control/ComingSoon
 
 var hp_value = 100:
 	set(new_hp_value):
@@ -82,3 +83,17 @@ func play_transition():
 	animation_player.play("screen_transition")
 	await animation_player.animation_finished
 	transition.hide()
+
+
+func _on_button_pressed() -> void:
+	if animation_player.is_playing():
+		await animation_player.animation_finished
+	$Control/ComingSoon.hide()
+	menu.hide()
+	transition.show()
+	animation_player.play_backwards("screen_transition")
+	await animation_player.animation_finished
+	transition.hide()
+	menu_closed.emit()
+	quit_to_menu.emit()
+	main_menu.show()

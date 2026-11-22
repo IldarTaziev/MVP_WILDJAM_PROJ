@@ -107,6 +107,7 @@ func _change_current_level(id:int, stars: int):
 				ui.play_transition()
 				load_level(theard_level)
 				_on_character_stars_amount_changed(0)
+				ui.coming_soon.show()
 				
 		
 		
