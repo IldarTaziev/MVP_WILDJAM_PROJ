@@ -32,23 +32,25 @@ flip_v = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1828391715]
 layout_mode = 0
-offset_left = 442.0
-offset_right = 1160.0
-offset_bottom = 663.0
+offset_left = 429.0
+offset_top = 1.0
+offset_right = 1147.0
+offset_bottom = 664.0
 color = Color(0.14767182, 0.14767179, 0.14767179, 0.5803922)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1721750121]
 layout_mode = 0
-offset_left = 462.0
-offset_right = 1153.0
-offset_bottom = 646.0
+offset_left = 431.0
+offset_top = 1.0
+offset_right = 1148.0
+offset_bottom = 647.0
 
 [node name="SectionTitle" type="Label" parent="VBoxContainer" unique_id=1029707052]
 layout_mode = 2
 theme = ExtResource("1_q4iv0")
+theme_override_colors/font_color = Color(0.7131209, 1, 0.69687045, 1)
 theme_override_font_sizes/font_size = 42
 text = "Developers"
-horizontal_alignment = 1
 
 [node name="CreditsEntry" type="Label" parent="VBoxContainer" unique_id=1421478841]
 layout_mode = 2
@@ -56,6 +58,33 @@ theme_override_font_sizes/font_size = 23
 text = "Taziev Ildar 
 Tazieva Kate "
 
+[node name="SectionTitle3" type="Label" parent="VBoxContainer" unique_id=1134333855]
+layout_mode = 2
+theme = ExtResource("1_q4iv0")
+theme_override_colors/font_color = Color(0.7131209, 1, 0.69687045, 1)
+theme_override_font_sizes/font_size = 42
+text = "Music"
+
+[node name="CreditsEntry3" type="Label" parent="VBoxContainer" unique_id=1956627905]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "by milbeats "
+
 [node name="SectionTitle2" type="Label" parent="VBoxContainer" unique_id=494166056]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.7131209, 1, 0.69687045, 1)
 theme_override_font_sizes/font_size = 42
+text = "Assets"
+
+[node name="CreditsEntry2" type="Label" parent="VBoxContainer" unique_id=1167171326]
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "Pixel Adventure Asset
+https://pixelfrog-assets.itch.io/pixel-adventure-1
+Interface Sounds and ui keyboard
+Created/distributed by Kenney 
+Character template
+https://ozzbit-games.itch.io/action-platformer-character-template
+Basic Pixel Health bar and Scroll bar
+https://bdragon1727.itch.io/basic-pixel-health-bar-and-scroll-bar
+"

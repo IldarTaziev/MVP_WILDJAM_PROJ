@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://ciy8j0f2wd170" path="res://Assets/Themes/default_theme.tres" id="1_5wsvm"]
 [ext_resource type="Script" uid="uid://d2r2wxsrf6rmx" path="res://Scripts/main_menu.gd" id="2_i2xx2"]
+[ext_resource type="PackedScene" uid="uid://lsdexciy0hel" path="res://Scenes/UI/credits.tscn" id="3_o14dv"]
 
 [node name="Main Menu" type="Control" unique_id=1979489889]
 layout_mode = 3
@@ -57,31 +58,20 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_neighbor_top = NodePath("../QuitGameButton")
-focus_neighbor_bottom = NodePath("../OptionsButton")
-focus_next = NodePath("../OptionsButton")
+focus_neighbor_bottom = NodePath("../CreditsButton")
+focus_next = NodePath("../CreditsButton")
 focus_previous = NodePath("../QuitGameButton")
 theme_override_font_sizes/font_size = 32
 text = "Start game"
-
-[node name="OptionsButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsVBox" unique_id=1942694747]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-focus_neighbor_top = NodePath("../StartGameButton")
-focus_neighbor_bottom = NodePath("../CreditsButton")
-focus_next = NodePath("../CreditsButton")
-focus_previous = NodePath("../StartGameButton")
-theme_override_font_sizes/font_size = 32
-text = "Options"
 
 [node name="CreditsButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonsVBox" unique_id=1543828642]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-focus_neighbor_top = NodePath("../OptionsButton")
+focus_neighbor_top = NodePath("../StartGameButton")
 focus_neighbor_bottom = NodePath("../QuitGameButton")
 focus_next = NodePath("../QuitGameButton")
-focus_previous = NodePath("../OptionsButton")
+focus_previous = NodePath("../StartGameButton")
 theme_override_font_sizes/font_size = 32
 text = "Credits"
 
@@ -96,8 +86,12 @@ focus_previous = NodePath("../CreditsButton")
 theme_override_font_sizes/font_size = 32
 text = "Exit"
 
+[node name="Credits" parent="." unique_id=251372947 instance=ExtResource("3_o14dv")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsVBox/StartGameButton" to="." method="_on_start_game_button_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsVBox/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsVBox/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonsVBox/QuitGameButton" to="." method="_on_quit_game_button_pressed"]

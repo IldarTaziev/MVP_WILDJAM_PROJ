@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dtuft1rpfpa44" path="res://Scenes/character.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cd1t2pfofhast" path="res://Scenes/level_2.tscn" id="3_21xkr"]
 [ext_resource type="PackedScene" uid="uid://cokdqp42w8olu" path="res://Scenes/UI/ui.tscn" id="4_jjvhh"]
-[ext_resource type="AudioStream" uid="uid://b57excfk3v6ss" path="res://Assets/Audio/Music/музыка Ильдара Тазиева_milbeats - and what if. no.mp3" id="5_kry3j"]
+[ext_resource type="AudioStream" uid="uid://b57excfk3v6ss" path="res://Assets/Audio/Music/milbeats - and what if. no.mp3" id="5_kry3j"]
 
 [node name="Main" type="Node2D" unique_id=1221701494 node_paths=PackedStringArray("ui")]
 script = ExtResource("1_jjvhh")
