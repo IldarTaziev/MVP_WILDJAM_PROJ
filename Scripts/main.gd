@@ -98,6 +98,10 @@ func _on_ui_menu_opened() -> void:
 func _change_current_level(id:int, stars: int):
 	if character.stars_amount >= current_level.level_stars_amount:
 		match id:
+			0:
+				ui.play_transition()
+				load_level(first_level)
+				_on_character_stars_amount_changed(0)
 			1:
 				ui.play_transition()
 				load_level(second_level)
