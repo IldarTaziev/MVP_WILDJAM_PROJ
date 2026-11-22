@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bfm8f2g8jcfmc" path="res://Scenes/level_1.tscn" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://beh5wpb1boytq" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://c8w5l6171rw7g" path="res://Scenes/level_0.tscn" id="2_6bp64"]
 [ext_resource type="PackedScene" uid="uid://dtuft1rpfpa44" path="res://Scenes/character.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cd1t2pfofhast" path="res://Scenes/level_2.tscn" id="3_21xkr"]
 [ext_resource type="PackedScene" uid="uid://cokdqp42w8olu" path="res://Scenes/UI/ui.tscn" id="4_jjvhh"]
@@ -9,7 +10,8 @@
 
 [node name="Main" type="Node2D" unique_id=1221701494 node_paths=PackedStringArray("ui")]
 script = ExtResource("1_jjvhh")
-start_level = ExtResource("1_8gbba")
+start_level = ExtResource("2_6bp64")
+first_level = ExtResource("1_8gbba")
 second_level = ExtResource("3_21xkr")
 CharacterScene = ExtResource("2_jjvhh")
 ui = NodePath("UI")
