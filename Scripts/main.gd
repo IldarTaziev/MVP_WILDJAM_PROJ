@@ -55,6 +55,7 @@ func load_game(character_scene : PackedScene, level:PackedScene):
 
 func _on_character_death() -> void:
 	character.position = current_level.player_start_position
+	_on_room_changed(current_level.start_camera_bounds)
 
 
 func _on_character_stars_amount_changed(amount:int) -> void:

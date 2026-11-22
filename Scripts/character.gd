@@ -19,6 +19,7 @@ var last_direction =  0
 var jump_cut_done = false
 var jump_pop_node : Node
 var stars_amount = 0
+var is_dying:bool = false
 
 var COYOTE_TIME = 0.1
 var JUMP_BUFFER_TIME = 0.12
@@ -40,6 +41,8 @@ func _ready() -> void:
 	hp_changed.emit(HP)
 
 func _physics_process(delta: float) -> void:
+	if is_dying:
+		return
 	_update_timers(delta)
 	_apply_gravity(delta)
 	_handle_jump_input()
@@ -91,7 +94,6 @@ func _handle_jump_input():
 				COYOTE_TIMER = 0
 				JUMP_BUFFER_TIMER = 0
 				jump_pop_node.work()
-				print("jump_pop")
 	if Input.is_action_just_released("up") and velocity.y < 0 and not jump_cut_done and not jump_pop_node:
 		velocity.y *= JUMP_CUT_MULTIPLIER
 		jump_cut_done = true
@@ -153,14 +155,25 @@ func set_camera_bounds(rect:Rect2i):
 
 
 func damage(damage_value):
-	HP -= damage_value
-	hp_changed.emit(HP)
-	if HP<=0:
-		dead()
+	if is_dying:
+		return
+	dead()
 
 
 func dead():
+	if is_dying:
+		return
+	is_dying = true
+	velocity = Vector2.ZERO
+	await death_animation()
 	death.emit()
+	sprite.modulate = Color.WHITE
+	sprite.scale = Vector2.ONE
+	sprite.rotation = 0.0
+	sprite.play("default")
+	is_dying = false
+	update_state()
+	_update_animation()
 
 
 func add_jump_pop(jump_pop : Node):
@@ -172,4 +185,16 @@ func remove_jump_pop(jump_pop : Node):
 func collected():
 	stars_amount += 1
 	stars_amount_changed.emit(stars_amount)
+
+func death_animation():
+	var tw = create_tween().set_parallel(true)
+	tw.tween_property(sprite, "modulate", Color(3,3,3,1),0.08).set_trans(Tween.TRANS_QUAD)
+	tw.chain().tween_property(sprite, "modulate", Color(1,0.2,0.2,0),0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	
+	tw.tween_property(sprite, "scale", Vector2(1.3,0.4),0.15).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	tw.tween_property(sprite, "scale", Vector2(0.2,0.2),0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	
+	tw.tween_property(sprite, "rotation", deg_to_rad(360),0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	await tw.finished
+	
 	

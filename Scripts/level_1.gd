@@ -4,8 +4,9 @@ var is_layer1_active = true
 @export var player_start_position : Vector2
 @export var start_camera_bounds: Rect2i 
 
-@onready var layer1 = $MapLayer
-@onready var layer2 = $MapLayer2
+@onready var layer1: Node2D = %Layer1
+@onready var layer2: Node2D = %Layer2
+
 @onready var chenge_effect: AudioStreamPlayer = $ChengeEffect
 
 signal room_changed(bounds:Rect2i)
@@ -13,9 +14,9 @@ signal room_changed(bounds:Rect2i)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	layer2.modulate = Color(1,1,1,0.5)
-	layer2.collision_enabled = false
+	disable_physics_recursive(layer2)
 	layer1.modulate = Color(1,1,1,1)
-	layer1.collision_enabled = true
+	enable_physics_recursive(layer1)
 	
 	for room in get_tree().get_nodes_in_group("rooms"):
 		if is_ancestor_of(room):
@@ -34,14 +35,31 @@ func change_layer():
 		tween.set_parallel(true)
 		tween.tween_property(layer1, "modulate", Color(0.9,0.9,0.9,0.4), 0.1)
 		tween.tween_property(layer2, "modulate", Color(1,1,1,1), 0.1)
-		layer1.collision_enabled = false
-		layer2.collision_enabled = true
+		disable_physics_recursive(layer1)
+		enable_physics_recursive(layer2)
 		is_layer1_active = false
 	else: 
 		var tween = create_tween()
 		tween.set_parallel(true)
 		tween.tween_property(layer2, "modulate", Color(0.9,0.9,0.9,0.4), 0.1)
 		tween.tween_property(layer1, "modulate", Color(1,1,1,1), 0.1)
-		layer2.collision_enabled = false
-		layer1.collision_enabled = true
+		disable_physics_recursive(layer2)
+		enable_physics_recursive(layer1)
 		is_layer1_active = true
+
+func disable_physics_recursive(node:Node):
+	if node is TileMapLayer:
+		node.collision_enabled = false
+	if node is CollisionShape2D:
+		node.set_deferred("disabled", true)
+	for child in node.get_children():
+		disable_physics_recursive(child)
+
+func enable_physics_recursive(node:Node):
+	if node is TileMapLayer:
+		node.collision_enabled = true
+	if node is CollisionShape2D:
+		node.set_deferred("disabled", false)
+	for child in node.get_children():
+		enable_physics_recursive(child)
+		

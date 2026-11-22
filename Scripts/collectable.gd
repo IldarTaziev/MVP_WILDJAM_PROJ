@@ -5,7 +5,7 @@ var _idle_tween : Tween
 
 func start_idle_pulse():
 	_idle_tween = create_tween().set_loops()
-	_idle_tween.tween_property(sprite_2d, "scale", Vector2(1.1,1.1), 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_idle_tween.tween_property(sprite_2d, "scale", Vector2(1.3,1.3), 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_idle_tween.tween_property(sprite_2d, "scale", Vector2(1,1), 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
@@ -15,8 +15,8 @@ func start_idle_rotation():
 
 
 func _ready() -> void:
-	#start_idle_pulse()
-	start_idle_rotation()
+	start_idle_pulse()
+	#start_idle_rotation()
 
 
 
