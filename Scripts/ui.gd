@@ -74,3 +74,11 @@ func _on_menu_return_to_game() -> void:
 
 func update_stars_label(amount:int):
 	stars_label.text = str(amount)
+
+func play_transition():
+	if animation_player.is_playing():
+		await animation_player.animation_finished
+	transition.show()
+	animation_player.play("screen_transition")
+	await animation_player.animation_finished
+	transition.hide()
