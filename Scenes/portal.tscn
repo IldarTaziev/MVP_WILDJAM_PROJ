@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://clmusfjd2f1sq"]
+
+[ext_resource type="Texture2D" uid="uid://cbciwg0t7as3j" path="res://Assets/Free/Other/Confetti (16x16).png" id="1_j20fm"]
+[ext_resource type="Script" uid="uid://fr5fh866wcmw" path="res://Scripts/portal.gd" id="1_oi2tk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vff14"]
+radius = 8.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oi2tk"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dashy"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uwyjv"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqy4h"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8lpw3"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcl8t"]
+atlas = ExtResource("1_j20fm")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vff14"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oi2tk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dashy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uwyjv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cqy4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8lpw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vcl8t")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Portal" type="Area2D" unique_id=792954916]
+script = ExtResource("1_oi2tk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1128301573]
+shape = SubResource("CircleShape2D_vff14")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=426697001]
+sprite_frames = SubResource("SpriteFrames_vff14")
+autoplay = "default"
+frame_progress = 0.27635145
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

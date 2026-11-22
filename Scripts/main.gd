@@ -2,7 +2,10 @@ extends Node2D
 class_name Game
 
 @export var start_level : PackedScene
+@export var second_level : PackedScene
+@export var theard_level : PackedScene
 @export var CharacterScene : PackedScene
+
 @export var ui: UI 
 @onready var music: AudioStreamPlayer = $AudioStreamPlayer
 
@@ -38,7 +41,9 @@ func load_level(level:PackedScene):
 	current_level = level.instantiate()
 	$LevelHolder.add_child(current_level)
 	current_level.room_changed.connect(_on_room_changed)
+	current_level.change_level.connect(_change_current_level)
 	character.position = current_level.player_start_position
+	character.stars_amount = 0
 	_on_room_changed(current_level.start_camera_bounds)
 
 
@@ -86,3 +91,15 @@ func _on_ui_menu_closed() -> void:
 
 func _on_ui_menu_opened() -> void:
 	get_tree().paused = true
+
+func _change_current_level(id:int, stars: int):
+	if character.stars_amount >= current_level.level_stars_amount:
+		match id:
+			1:
+				load_level(second_level)
+				_on_character_stars_amount_changed(0)
+			2:
+				load_level(theard_level)
+				_on_character_stars_amount_changed(0)
+		
+		

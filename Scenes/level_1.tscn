@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://c7snrq718vaph" path="res://Assets/Audio/SFX/back_002.ogg" id="5_6444e"]
 [ext_resource type="PackedScene" uid="uid://iqn4uitpa1lb" path="res://Scenes/jump_pop.tscn" id="6_evi0p"]
 [ext_resource type="PackedScene" uid="uid://b7pejd26ec7i1" path="res://Scenes/collectable.tscn" id="7_lsmp6"]
+[ext_resource type="PackedScene" uid="uid://clmusfjd2f1sq" path="res://Scenes/portal.tscn" id="9_wrinw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wrinw"]
 texture = ExtResource("2_xrdnt")
@@ -744,6 +745,8 @@ sources/0 = SubResource("TileSetAtlasSource_8ffim")
 
 [node name="Level1" type="Node2D" unique_id=1613901476]
 script = ExtResource("1_8ffim")
+level_id = 1
+level_stars_amount = 3
 player_start_position = Vector2(-310, 136)
 start_camera_bounds = Rect2i(-368, 65, 418, 140)
 
@@ -809,3 +812,8 @@ position = Vector2(797, 285)
 
 [node name="Collectable3" parent="." unique_id=1420298877 instance=ExtResource("7_lsmp6")]
 position = Vector2(790, 439)
+
+[node name="Portal" parent="." unique_id=792954916 instance=ExtResource("9_wrinw")]
+position = Vector2(556, 440)
+
+[connection signal="player_entered" from="Portal" to="." method="_on_portal_player_entered"]

@@ -1,6 +1,8 @@
 extends Node2D
 
 var is_layer1_active = true
+@export var level_id : int
+@export var level_stars_amount : int
 @export var player_start_position : Vector2
 @export var start_camera_bounds: Rect2i 
 
@@ -10,6 +12,7 @@ var is_layer1_active = true
 @onready var chenge_effect: AudioStreamPlayer = $ChengeEffect
 
 signal room_changed(bounds:Rect2i)
+signal change_level(id, stars_amount)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -63,3 +66,7 @@ func enable_physics_recursive(node:Node):
 	for child in node.get_children():
 		enable_physics_recursive(child)
 		
+
+
+func _on_portal_player_entered() -> void:
+	change_level.emit(level_id, level_stars_amount)
