@@ -2,6 +2,7 @@ extends Node2D
 class_name Game
 
 @export var start_level : PackedScene
+@export var first_level : PackedScene
 @export var second_level : PackedScene
 @export var theard_level : PackedScene
 @export var CharacterScene : PackedScene
