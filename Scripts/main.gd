@@ -38,6 +38,7 @@ func _on_room_changed(bounds: Rect2i):
 func load_level(level:PackedScene):
 	if current_level :
 		current_level.queue_free()
+		await get_tree().create_timer(1).timeout
 	current_level = level.instantiate()
 	$LevelHolder.add_child(current_level)
 	current_level.room_changed.connect(_on_room_changed)
@@ -50,6 +51,7 @@ func load_level(level:PackedScene):
 func load_game(character_scene : PackedScene, level:PackedScene):
 	if character:
 		character.queue_free()
+		
 	character = character_scene.instantiate()
 	add_child(character)
 	character.death.connect(_on_character_death)
